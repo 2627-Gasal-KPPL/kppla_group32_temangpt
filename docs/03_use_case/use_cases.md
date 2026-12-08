@@ -12,7 +12,7 @@
   3. Aplikasi menampilkan "Anggota <nama> ditambahkan"
 - **Wrong input:**
   - Nama kosong: aplikasi menampilkan "Nama anggota tidak boleh kosong"
-  - Nama sudah terdaftar: app menampilkan "Anggota sudah ada"
+  - Nama sudah terdaftar: aplikasi menampilkan "Anggota sudah ada"
 
 ## UC2: Tambah Tugas
 - **Actor:** User
@@ -23,7 +23,7 @@
   3. Aplikasi menampilkan "Tugas <judul> ditambahkan"
 - **Wrong input:**
   - Judul kosong: aplikasi menampilkan "Judul tugas tidak boleh kosong"
-  - Judul sudah terdaftar: app menampilkan "Tugas sudah ada"
+  - Judul sudah terdaftar: aplikasi menampilkan "Tugas sudah ada"
 
 ## UC3: Bagi Tugas Merata
 - **Actor:** User
