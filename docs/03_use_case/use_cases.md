@@ -1,7 +1,6 @@
 # Use Cases: Tasplit
 
-<img width="399" height="475" alt="Cuplikan layar 2026-12-08 211030" src="https://github.com/user-attachments/assets/53cce17a-4f78-45e8-bf8f-b003fec85376" />
-
+![Use case diagram](use_case_diagram.png)
 
 ## UC1: Tambah Anggota
 - **Actor:** User
