@@ -7,7 +7,7 @@
 - **Actor:** User
 - **Requirement:** R1
 - **Main steps:**
-  1. User memilih fitur <tambah anggota> dan memasukkan nama anggota
+  1. User memilih 'fitur <tambah anggota>' dan memasukkan nama anggota
   2. Aplikasi menyimpan anggota baru
   3. Aplikasi menampilkan "Anggota <nama> ditambahkan"
 - **Wrong input:**
