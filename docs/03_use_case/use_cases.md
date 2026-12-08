@@ -31,7 +31,7 @@
 - **Main steps:**
   1. User memilih fitur bagi tugas secara merata
   2. Aplikasi membagi semua tugas ke semua anggota dengan jumlah yang seimbang
-  3. Aplikasi menampilkan '"Tugas berhasil dibagi ke <jumlah> anggota"'
+  3. Aplikasi menampilkan `"Tugas berhasil dibagi ke <jumlah> anggota"`
 - **Wrong input:**
   - Belum ada anggota: aplikasi menampilkan  "Belum ada anggota"
   - Belum ada tugas: aplikasi menampilkan "Belum ada tugas"
