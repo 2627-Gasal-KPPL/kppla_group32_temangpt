@@ -1,6 +1,6 @@
 # Use Cases: Tasplit
 
-<img width="401" height="476" alt="Cuplikan layar 2026-12-08 204724" src="https://github.com/user-attachments/assets/fd92cf73-f3ab-47db-8d39-20fef79d1e15" />
+<img width="399" height="475" alt="Cuplikan layar 2026-12-08 211030" src="https://github.com/user-attachments/assets/53cce17a-4f78-45e8-bf8f-b003fec85376" />
 
 
 ## UC1: Tambah Anggota
