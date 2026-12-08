@@ -32,9 +32,9 @@
   2. Aplikasi membagi semua tugas ke semua anggota dengan jumlah yang seimbang
   3. Aplikasi menampilkan `"Tugas berhasil dibagi ke <jumlah> anggota"`
 - **Wrong input:**
-  - Belum ada anggota: aplikasi menampilkan  "Belum ada anggota"
+  - Belum ada anggota: aplikasi menampilkan "Belum ada anggota"
   - Belum ada tugas: aplikasi menampilkan "Belum ada tugas"
-  - Belum ada anggota dan tugas: aplikasi menampilkan "Belum ada anggota dan tugas silahkan ditambahkan terlebih dahulu"
+  - Belum ada anggota dan tugas: aplikasi menampilkan "Belum ada anggota dan tugas, silakan ditambahkan terlebih dahulu"
 
 ## UC4: Lihat Jadwal
 - **Actor:** User
@@ -50,7 +50,7 @@
 - **Actor:** User
 - **Requirement:** R5
 - **Main steps:**
-  1. User memilih fitur <tukar tugas>, lalu memasukkan dua anggota dan tugas masing-masing yang akan ditukar
+  1. User memilih fitur `"<tukar tugas>"`, lalu memasukkan dua anggota dan tugas masing-masing yang akan ditukar
   2. Aplikasi memeriksa bahwa kedua tugas memang dimiliki anggota tersebut
   3. Aplikasi menukar kepemilikan kedua tugas
   4. Aplikasi menampilkan `"Tugas <tugas A> dan <tugas B> berhasil ditukar"`
@@ -63,10 +63,10 @@
 - **Actor:** User
 - **Requirement:** R6
 - **Main steps:**
-  1. User memilih fitur <tetapkan tugas>, lalu memasukkan tugas dan anggota tujuan
+  1. User memilih fitur `"<tetapkan tugas>"`, lalu memasukkan tugas dan anggota tujuan
   2. Aplikasi menemukan tugas dan anggota tersebut
   3. Aplikasi menetapkan tugas ke anggota yang dipilih
   4. Aplikasi menampilkan `"Tugas <judul> ditetapkan ke <nama>"`
 - **Wrong input:**
-  - Tugas tidak ditemukan: app menampilkan "Tugas tidak ditemukan"
-  - Anggota tidak ditemukan: app menampilkan "Anggota tidak ditemukan"
+  - Tugas tidak ditemukan: aplikasi menampilkan "Tugas tidak ditemukan"
+  - Anggota tidak ditemukan: aplikasi menampilkan "Anggota tidak ditemukan"

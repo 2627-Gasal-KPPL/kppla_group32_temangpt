@@ -1,6 +1,6 @@
-# Requirments: Tasplit
+# Requirements: Tasplit
 
-# What the App Must Do
+## What the App Must Do
 
 | ID  | Requirement                                              |
 | --- | -------------------------------------------------------- |
@@ -9,4 +9,4 @@
 | R3  | User dapat membagi tugas secara merata ke semua anggota. |
 | R4  | User dapat melihat jadwal.                               |
 | R5  | User dapat menukar tugas antar anggota.                  |
-| R6  | User dapat menetapkan tugas ke salah satu anggota        |
+| R6  | User dapat menetapkan tugas ke salah satu anggota.       |

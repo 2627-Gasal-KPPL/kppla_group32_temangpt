@@ -6,7 +6,7 @@ Mahasiswa sering mengalami kebingungan dalam membagi tugas kelompok.
 
 Aplikasi diperuntukkan mahasiswa pengguna laptop.
 
-## SLDC Method
+## SDLC Method
 
 Waterfall. Aplikasi berskala kecil dan kebutuhan terdefinisi jelas dari awal.
 
