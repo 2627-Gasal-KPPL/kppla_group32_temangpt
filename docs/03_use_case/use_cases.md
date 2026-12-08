@@ -7,7 +7,7 @@
 - **Actor:** User
 - **Requirement:** R1
 - **Main steps:**
-  1. User memilih 'fitur <tambah anggota>' dan memasukkan nama anggota
+  1. User memilih fitur tambah anggota dan memasukkan nama anggota
   2. Aplikasi menyimpan anggota baru
   3. Aplikasi menampilkan "Anggota <nama> ditambahkan"
 - **Wrong input:**
@@ -18,7 +18,7 @@
 - **Actor:** User
 - **Requirement:** R2
 - **Main steps:**
-  1. User memilih fitur tambah <tugas> dan memasukkan judul tugas
+  1. User memilih fitur tambah tugas dan memasukkan judul tugas
   2. Aplikasi menyimpan tugas baru
   3. Aplikasi menampilkan "Tugas <judul> ditambahkan"
 - **Wrong input:**
