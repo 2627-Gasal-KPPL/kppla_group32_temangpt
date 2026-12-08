@@ -56,7 +56,7 @@
   4. Aplikasi menampilkan `"Tugas <tugas A> dan <tugas B> berhasil ditukar"`
 - **Wrong input:**
   - Anggota tidak ditemukan: aplikasi menampilkan "Anggota tidak ditemukan"
-  - Tugas tidak dimiliki anggota tersebut: aplikasi menampilkan `"Tugas tidak ditemukan pada <nama> tersebut"`
+  - Tugas tidak dimiliki anggota tersebut: aplikasi menampilkan `"Tugas <judul> tidak dimiliki oleh <nama>"`
   - Kedua anggota sama: aplikasi menampilkan "Pilih dua anggota terdaftar yang berbeda"
 
 ## UC6: Tetapkan Tugas ke Anggota
