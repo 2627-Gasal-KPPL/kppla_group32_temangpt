@@ -2,6 +2,10 @@
 
 ![Use case diagram](use_case_diagram.png)
 
+## Aturan Umum
+- **Input trim:** spasi di awal/akhir input pengguna diabaikan (trim).
+- **Case-insensitive deduplicate:** Pengecekan duplikat bersifat case-insensitive, `"Atma"` dan `"atma"` dianggap sama.
+
 ## UC1: Tambah Anggota
 - **Actor:** User
 - **Requirement:** R1
@@ -35,16 +39,21 @@
   - Belum ada anggota: aplikasi menampilkan "Belum ada anggota"
   - Belum ada tugas: aplikasi menampilkan "Belum ada tugas"
   - Belum ada anggota dan tugas: aplikasi menampilkan "Belum ada anggota dan tugas, silakan ditambahkan terlebih dahulu"
+- **Rules:**
+  - Jika jumlah tugas < jumlah anggota, pembagian tetap dilakukan dengan sebagian anggota tidak mendapat tugas.
+  - Jika jumlah tugas > jumlah anggota, pembagian tetap dilakukan dengan sebagian anggota tidak mendapat tugas.
+  - Jika dilakukan ulang, pembagian hanya untuk tugas yang belum memiliki pemilik.
 
 ## UC4: Lihat Jadwal
 - **Actor:** User
 - **Requirement:** R4
 - **Main steps:**
   1. User memilih fitur `"<lihat jadwal>"`
-  2. Aplikasi mengambil pembagian tugas setiap anggota
-  3. Aplikasi menampilkan daftar anggota beserta tugas masing-masing
+  2. Aplikasi mengambil nama anggota dan tugas, serta pembagiannya
+  3. Aplikasi menampilkan daftar anggota, tugas, dan pembagiannya
 - **Wrong input:**
-  - Belum ada pembagian tugas: aplikasi menampilkan "Jadwal masih kosong"
+  - Belum ada anggota dan tugas: aplikasi menampilkan "Anggota dan tugas masih kosong."
+  - Belum dilakukan pembagian tugas: aplikasi menampilkan "Jadwal masih kosong."
 
 ## UC5: Tukar Tugas Antar Anggota
 - **Actor:** User
@@ -70,3 +79,5 @@
 - **Wrong input:**
   - Tugas tidak ditemukan: aplikasi menampilkan "Tugas tidak ditemukan"
   - Anggota tidak ditemukan: aplikasi menampilkan "Anggota tidak ditemukan"
+- **Rules:**
+  - Jika tugas sudah ditetapkan ke anggota, tugas dipindahkan ke anggota baru.
