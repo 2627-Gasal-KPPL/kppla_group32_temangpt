@@ -7,7 +7,7 @@
 - **Actor:** User
 - **Requirement:** R1
 - **Main steps:**
-  1. User memilih fitur 'tambah <anggota>' dan memasukkan nama anggota
+  1. User memilih fitur tambah <anggota> dan memasukkan nama anggota
   2. Aplikasi menyimpan anggota baru
   3. Aplikasi menampilkan "Anggota <nama> ditambahkan"
 - **Wrong input:**
@@ -18,7 +18,7 @@
 - **Actor:** User
 - **Requirement:** R2
 - **Main steps:**
-  1. User memilih fitur 'tambah <tugas>' dan memasukkan judul tugas
+  1. User memilih fitur tambah <tugas> dan memasukkan judul tugas
   2. Aplikasi menyimpan tugas baru
   3. Aplikasi menampilkan "Tugas <judul> ditambahkan"
 - **Wrong input:**
@@ -29,7 +29,7 @@
 - **Actor:** User
 - **Requirement:** R3
 - **Main steps:**
-  1. User memilih fitur 'bagi <tugas secara merata>'
+  1. User memilih fitur bagi <tugas secara merata>
   2. Aplikasi membagi semua tugas ke semua anggota dengan jumlah yang seimbang
   3. Aplikasi menampilkan "Tugas berhasil dibagi ke <jumlah> anggota"
 - **Wrong input:**
@@ -41,7 +41,7 @@
 - **Actor:** User
 - **Requirement:** R4
 - **Main steps:**
-  1. User memilih 'fitur <lihat jadwal>'
+  1. User memilih fitur <lihat jadwal>
   2. Aplikasi mengambil pembagian tugas setiap anggota
   3. Aplikasi menampilkan daftar anggota beserta tugas masing-masing
 - **Wrong input:**
@@ -51,7 +51,7 @@
 - **Actor:** User
 - **Requirement:** R5
 - **Main steps:**
-  1. User memilih 'fitur <tukar tugas>', lalu memasukkan dua anggota dan tugas masing-masing yang akan ditukar
+  1. User memilih fitur <tukar tugas>, lalu memasukkan dua anggota dan tugas masing-masing yang akan ditukar
   2. Aplikasi memeriksa bahwa kedua tugas memang dimiliki anggota tersebut
   3. Aplikasi menukar kepemilikan kedua tugas
   4. Aplikasi menampilkan "Tugas <tugas A> dan <tugas B> berhasil ditukar"
@@ -64,7 +64,7 @@
 - **Actor:** User
 - **Requirement:** R6
 - **Main steps:**
-  1. User memilih 'fitur <tetapkan tugas>', lalu memasukkan tugas dan anggota tujuan
+  1. User memilih fitur <tetapkan tugas>, lalu memasukkan tugas dan anggota tujuan
   2. Aplikasi menemukan tugas dan anggota tersebut
   3. Aplikasi menetapkan tugas ke anggota yang dipilih
   4. Aplikasi menampilkan "Tugas <judul> ditetapkan ke <nama>"
