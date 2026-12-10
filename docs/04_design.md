@@ -15,6 +15,24 @@
 ## Data Storage
 Member dan Tasks disimpan di dalam `Tasplit.json`
 ```json
+{
+  "members": ["Atma", "Nanda"],
+  "tasks": ["Bab 1", "Bab 2"],
+  "schedule": null
+}
+```
 
+## Code Structure
+| Function | Job | Req |
+| -------- | --- | --- |
+| `add_member()` | 	Tambah anggota baru ke daftar | R1 |
+| `add_task()` | Tambah tugas baru ke daftar | R2 |
+| `split_tasks()` | Bagi semua tugas merata ke semua anggota | R3 |
+| `show_schedule()` | Tampilkan anggota beserta tugasnya | R4 |
+| `swap_tasks()` | Tukar kepemilikan dua tugas antar dua anggota | R5 |
+| `assign_task()` | Tetapkan satu tugas ke satu anggota | R6 |
+| `load_data()` | Baca tasplit.json saat aplikasi mulai |    |
+| `save_data()` | Tulis tasplit.json setelah data berubah |   |
+| `main()` | Baca perintah, panggil function yang sesuai, ulangi |    |
 
 
