@@ -12,10 +12,10 @@ Waterfall. Aplikasi berskala kecil dan kebutuhan terdefinisi jelas dari awal.
 
 ## Member and Task
 
-| Anggota | Tugas                           |
-| ------- | ------------------------------- |
-| Atma    | Plan, use case, testing, code   |
-| Nanda   | Use case, design, testing, code |
+| Anggota | Tugas                                         |
+| ------- | --------------------------------------------- |
+| Atma    | Plan, requirements, use case, testing, code   |
+| Nanda   | Requirements, use case, design, testing, code |
 
 ## Schedule
 
