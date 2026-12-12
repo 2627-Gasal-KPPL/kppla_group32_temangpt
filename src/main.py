@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from os.path import Path
+from pathlib import Path
 
 
 class DataStorage:
