@@ -29,6 +29,6 @@ Anggota dan tugas disimpan dalam file `tasplit.json`.
 | `add_task()`        | Tambah tugas baru ke daftar                         | R2          |
 | `split_tasks()`     | Bagi semua tugas merata ke semua anggota            | R3          |
 | `show_allocation()` | Tampilkan anggota beserta tugasnya                  | R4          |
-| `load_data()`       | Baca tasplit.json saat aplikasi mulai               | -           |
-| `save_data()`       | Tulis tasplit.json setelah data berubah             | -           |
+| `load_data()`       | Baca tasplit.json saat aplikasi mulai               | R5          |
+| `save_data()`       | Tulis tasplit.json setelah data berubah             | R5          |
 | `main()`            | Baca perintah, panggil function yang sesuai, ulangi | -           |
