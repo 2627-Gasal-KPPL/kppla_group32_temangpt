@@ -1,0 +1,15 @@
+[project]
+name = "tasplit"
+version = "0.1.0"
+description = "CLI app for splitting task among members evenly"
+readme = "README.md"
+authors = [{ name = "Daemon19", email = "komanglangendria04@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+tasplit = "tasplit:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
