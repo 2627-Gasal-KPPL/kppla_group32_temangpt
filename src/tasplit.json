@@ -1,0 +1,11 @@
+{
+  "members": [
+    "atma",
+    "nanda"
+  ],
+  "tasks": [
+    "membuat CLI",
+    "membuat Allocator",
+    "membuat Dokumentasi"
+  ]
+}
