@@ -1,5 +1,4 @@
 import cmd
-import shlex
 
 from tasplit.core import TaskAllocator
 
@@ -11,7 +10,6 @@ class CLI(cmd.Cmd):
         super().__init__()
 
         self.__task_allocator = task_allocator
-        self.__task_allocation: None | dict[str, str] = None
 
     def do_add_member(self, arg: str) -> None:
         """Tambah anggota: add_member <nama anggota>"""
@@ -25,8 +23,10 @@ class CLI(cmd.Cmd):
         try:
             self.__task_allocator.add_member(name)
             print(f"Anggota {name} ditambahkan")
+
         except ValueError as error:
             print(error)
+
         except OSError:
             print("Gagal menyimpan data anggota")
 
@@ -42,39 +42,30 @@ class CLI(cmd.Cmd):
         try:
             self.__task_allocator.add_task(task)
             print(f"Tugas {task} ditambahkan")
+
         except ValueError as error:
             print(error)
+
         except OSError:
             print("Gagal menyimpan data tugas")
 
     def do_split(self, _: str) -> None:
         """Bagi rata semua tugas ke anggota"""
 
-        members = self.__task_allocator.get_members()
-        tasks = self.__task_allocator.get_tasks()
-
-        if not tasks and not members:
-            print(
-                "Belum ada anggota dan tugas, "
-                "silakan ditambahkan terlebih dahulu"
-            )
-            return
-
-        if not tasks:
-            print("Belum ada tugas")
-            return
-
-        if not members:
-            print("Belum ada anggota")
-            return
-
-        self.__task_allocation = (
+        try:
             self.__task_allocator.split_tasks()
-        )
 
-        print(
-            f"Tugas berhasil dibagi ke {len(members)} anggota"
-        )
+            members = self.__task_allocator.get_members()
+
+            print(
+                f"Tugas berhasil dibagi ke {len(members)} anggota"
+            )
+
+        except ValueError as error:
+            print(error)
+
+        except OSError:
+            print("Gagal menyimpan pembagian tugas")
 
     def do_allocation(self, _: str) -> None:
         """Tampilkan pembagian tugas"""
@@ -82,15 +73,17 @@ class CLI(cmd.Cmd):
         members = self.__task_allocator.get_members()
         tasks = self.__task_allocator.get_tasks()
 
+        allocation = self.__task_allocator.get_allocation()
+
         if not members and not tasks:
             print("Anggota dan tugas masih kosong.")
             return
 
-        if self.__task_allocation is None:
+        if not allocation:
             print("Jadwal masih kosong.")
             return
 
-        show_allocation(self.__task_allocation)
+        show_allocation(allocation)
 
     def do_exit(self, _: str) -> bool:
         """Keluar dari aplikasi"""

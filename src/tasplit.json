@@ -1,11 +1,19 @@
 {
   "members": [
     "atma",
-    "nanda"
+    "nanda",
+    "akira"
   ],
   "tasks": [
     "membuat CLI",
     "membuat Allocator",
-    "membuat Dokumentasi"
-  ]
+    "membuat Dokumentasi",
+    "membuat jaringan"
+  ],
+  "allocation": {
+    "membuat CLI": "atma",
+    "membuat Allocator": "nanda",
+    "membuat Dokumentasi": "atma",
+    "membuat jaringan": "akira"
+  }
 }

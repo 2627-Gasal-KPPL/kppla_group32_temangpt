@@ -8,6 +8,7 @@ class DataStorage:
         self.path = Path("tasplit.json")
         self.members: list[str] = []
         self.tasks: list[str] = []
+        self.allocation: dict[str, str] = {}
 
     def load_data(self) -> None:
         try:
@@ -17,16 +18,23 @@ class DataStorage:
         except FileNotFoundError:
             self.members = []
             self.tasks = []
+            self.allocation = {}
             return
 
         # Validasi struktur JSON
-        if not isinstance(data, dict) or set(data) != {
-            "members", "tasks"
-        }:
+        if not isinstance(data, dict):
             raise ValueError("Format tasplit.json tidak sesuai")
 
-        # Validasi isi anggota dan tugas
-        for key, items in data.items():
+        if set(data) not in (
+            {"members", "tasks"},
+            {"members", "tasks", "allocation"}
+        ):
+            raise ValueError("Format tasplit.json tidak sesuai")
+
+        # Validasi anggota dan tugas
+        for key in ("members", "tasks"):
+            items = data[key]
+
             if not isinstance(items, list):
                 raise ValueError(f"{key} harus berupa daftar")
 
@@ -44,16 +52,31 @@ class DataStorage:
                 seen.add(item.casefold())
                 items[index] = item
 
+        # Membaca hasil pembagian sebelumnya
+        allocation = data.get("allocation", {})
+
+        if not isinstance(allocation, dict):
+            raise ValueError("Format allocation tidak valid")
+
+        # Validasi hasil pembagian
+        for task, member in allocation.items():
+            if task not in data["tasks"]:
+                raise ValueError("Tugas tidak ditemukan")
+
+            if member not in data["members"]:
+                raise ValueError("Anggota tidak ditemukan")
+
         self.members = data["members"]
         self.tasks = data["tasks"]
+        self.allocation = allocation
 
     def save_data(self) -> None:
         data = {
             "members": self.members,
             "tasks": self.tasks,
+            "allocation": self.allocation,
         }
 
-        # Menyimpan data melalui file sementara
         temp = None
 
         try:
@@ -64,6 +87,7 @@ class DataStorage:
                 delete=False
             ) as file:
                 temp = Path(file.name)
+
                 json.dump(
                     data,
                     file,
