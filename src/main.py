@@ -1,11 +1,4 @@
-from dataclasses import dataclass, field
-from pathlib import Path
-
-
 class DataStorage:
-    def __init__(self, filepath: Path) -> None:
-        pass
-
     def load_data(self) -> None:
         pass
 
@@ -13,11 +6,7 @@ class DataStorage:
         pass
 
 
-@dataclass
 class TaskAllocator:
-    members: list[str] = field(default_factory=list)
-    tasks: list[str] = field(default_factory=list)
-
     def add_member(self, member: str) -> None:
         pass
 
@@ -25,7 +14,13 @@ class TaskAllocator:
         pass
 
     def split_tasks(self) -> dict[str, str]:
-        pass
+        return {}
+
+    def get_members(self) -> list[str]:
+        return []
+
+    def get_tasks(self) -> list[str]:
+        return []
 
 
 def show_allocation(allocation: dict[str, str]):
