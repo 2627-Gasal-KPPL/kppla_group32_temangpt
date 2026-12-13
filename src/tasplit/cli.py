@@ -1,5 +1,4 @@
 import cmd
-import shlex
 
 from tasplit.core import TaskAllocator
 
@@ -86,11 +85,25 @@ class CLI(cmd.Cmd):
             print("Anggota dan tugas masih kosong.")
             return
 
+        print(f"Anggota: {', '.join(members)}" if members else "Anggota masih kosong.")
+        print(f"Tugas: {', '.join(tasks)}" if tasks else "Tugas masih kosong.")
+        print()
+
         if self.__task_allocation is None:
             print("Jadwal masih kosong.")
             return
 
+        print("Pembagian Tugas")
         show_allocation(self.__task_allocation)
+        print()
+
+        if unassigned_members := get_unassigned_members(
+            self.__task_allocation, members
+        ):
+            print(f"Anggota belum mendapat tugas: {', '.join(unassigned_members)}")
+
+        if unassigned_tasks := get_unassigned_tasks(self.__task_allocation, tasks):
+            print(f"Tugas belum dipasangkan anggota: {', '.join(unassigned_tasks)}")
 
     def do_exit(self, _: str) -> bool:
         """Keluar dari aplikasi"""
@@ -117,4 +130,12 @@ class CLI(cmd.Cmd):
 
 def show_allocation(allocation: dict[str, str]):
     for task, member in allocation.items():
-        print(f"{task}: {member}")
+        print(f"{task} -> {member}")
+
+
+def get_unassigned_members(allocation: dict[str, str], members: list[str]):
+    return [m for m in members if m not in allocation.values()]
+
+
+def get_unassigned_tasks(allocation: dict[str, str], tasks: list[str]):
+    return [t for t in tasks if t not in allocation]
