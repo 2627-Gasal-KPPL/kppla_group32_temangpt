@@ -4,8 +4,8 @@
 
 | Command             | What it Does                             | Example         |
 | ------------------- | ---------------------------------------- | --------------- |
-| `add-member <nama>` | Tambah anggota baru                      | add-member Atma |
-| `add-task <judul>`  | Tambah tugas baru                        | add-task Bab 1  |
+| `add_member <nama>` | Tambah anggota baru                      | add_member Atma |
+| `add_task <judul>`  | Tambah tugas baru                        | add_task Bab 1  |
 | `split`             | Bagi semua tugas merata ke semua anggota | split           |
 | `allocation`        | Tampilkan pembagian tugas tiap anggota   | allocation      |
 | `exit`              | Simpan dan tutup aplikasi                | exit            |
