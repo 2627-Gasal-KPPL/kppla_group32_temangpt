@@ -24,3 +24,9 @@
 | T18 | R5  | Jalankan sesi 1 (`add_member`, `add_task`, `exit`), lalu sesi 2 (`split`, `allocation`) | Data tersimpan di `tasplit.json` dan termuat kembali di sesi 2      | Data tersimpan di `tasplit.json` dan termuat kembali di sesi 2      | Pass   |
 | T19 | R5  | `tasplit.json` tidak ada saat aplikasi mulai                                            | Inisialisasi `members` dan `tasks` kosong tanpa crash               | Inisialisasi `members` dan `tasks` kosong tanpa crash               | Pass   |
 | T20 | R5  | `tasplit.json` corrupt / format salah / item duplikat                                   | Menampilkan `Gagal membaca data: ...` dan keluar bersih tanpa crash | Menampilkan `Gagal membaca data: ...` dan keluar bersih tanpa crash | Fail   |
+
+## Run 2 (After fixing T20)
+
+| ID  | Req | Input                                                 | Expected                                                            | Actual                                                              | Result |
+| --- | --- | ----------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------ |
+| T20 | R5  | `tasplit.json` corrupt / format salah / item duplikat | Menampilkan `Gagal membaca data: ...` dan keluar bersih tanpa crash | Menampilkan `Gagal membaca data: ...` dan keluar bersih tanpa crash | Pass   |
