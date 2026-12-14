@@ -8,9 +8,14 @@ def main():
         CLI(task_allocator).cmdloop()
     except KeyboardInterrupt:
         print("\nProgram dihentikan.")
+        return 0
     except (OSError, ValueError) as error:
         print(f"Gagal membaca data: {error}")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    sys.exit(main())
