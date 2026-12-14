@@ -135,7 +135,10 @@ def test_cli_allocation_before_split(capsys):
     capsys.readouterr()
 
     cli.onecmd("allocation")
-    assert capsys.readouterr().out.strip() == "Jadwal masih kosong."
+    out = capsys.readouterr().out
+    assert "Anggota: Atma" in out
+    assert "Tugas masih kosong." in out
+    assert "Anggota belum mendapat tugas: Atma" in out
 
 
 def test_cli_allocation_after_split(capsys):
@@ -146,7 +149,11 @@ def test_cli_allocation_after_split(capsys):
     capsys.readouterr()
 
     cli.onecmd("allocation")
-    assert capsys.readouterr().out.strip() == "Bab 1: Atma"
+    out = capsys.readouterr().out
+    assert "Anggota: Atma" in out
+    assert "Tugas: Bab 1" in out
+    assert "Pembagian Tugas" in out
+    assert "Bab 1 -> Atma" in out
 
 
 def test_cli_unknown_command_and_emptyline(capsys):
@@ -189,8 +196,8 @@ def test_e2e_persistence_across_sessions(isolated_cwd):
         check=True,
     )
     assert "Tugas berhasil dibagi ke 2 anggota" in second_run.stdout
-    assert "Bab 1:" in second_run.stdout
-    assert "Bab 2:" in second_run.stdout
+    assert "Bab 1 ->" in second_run.stdout
+    assert "Bab 2 ->" in second_run.stdout
 
 
 def test_e2e_corrupt_json_exits_cleanly_without_traceback(isolated_cwd):

@@ -81,20 +81,20 @@ class CLI(cmd.Cmd):
         print(f"Tugas: {', '.join(tasks)}" if tasks else "Tugas masih kosong.")
         print()
 
-        if self.__task_allocation is None:
+        if allocation is None:
             print("Jadwal masih kosong.")
             return
 
         print("Pembagian Tugas")
-        show_allocation(self.__task_allocation)
+        show_allocation(allocation)
         print()
 
         if unassigned_members := get_unassigned_members(
-            self.__task_allocation, members
+            allocation, members
         ):
             print(f"Anggota belum mendapat tugas: {', '.join(unassigned_members)}")
 
-        if unassigned_tasks := get_unassigned_tasks(self.__task_allocation, tasks):
+        if unassigned_tasks := get_unassigned_tasks(allocation, tasks):
             print(f"Tugas belum dipasangkan anggota: {', '.join(unassigned_tasks)}")
 
     def do_exit(self, _: str) -> bool:

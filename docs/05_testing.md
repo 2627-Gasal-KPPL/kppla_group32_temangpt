@@ -30,3 +30,13 @@
 | ID  | Req | Input                                                 | Expected                                                            | Actual                                                              | Result |
 | --- | --- | ----------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------ |
 | T20 | R5  | `tasplit.json` corrupt / format salah / item duplikat | Menampilkan `Gagal membaca data: ...` dan keluar bersih tanpa crash | Menampilkan `Gagal membaca data: ...` dan keluar bersih tanpa crash | Pass   |
+
+## Run 3 (After merging `main` & fixing `do_allocation`)
+
+Ringkasan eksekusi `pytest` (`PYTHONPATH=src pytest`): **57 passed in 0.21s** (`tests/test_cli.py`, `tests/test_core.py`, `tests/test_storage.py`).
+
+| ID  | Req | Input                                                                                   | Expected                                                                                               | Actual                                                                                                 | Result |
+| --- | --- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------ |
+| T16 | R4  | `allocation` sebelum `split`                                                            | Menampilkan `Anggota: ...`, `Tugas masih kosong.`, dan `Anggota belum mendapat tugas: ...` tanpa error | Menampilkan `Anggota: Atma`, `Tugas masih kosong.`, dan `Anggota belum mendapat tugas: Atma`           | Pass   |
+| T17 | R4  | `allocation` setelah `split`                                                            | Menampilkan `Anggota: ...`, `Tugas: ...`, `Pembagian Tugas`, dan `<tugas> -> <anggota>`                | Menampilkan `Anggota: Atma`, `Tugas: Bab 1`, `Pembagian Tugas`, dan `Bab 1 -> Atma`                    | Pass   |
+| T18 | R5  | Jalankan sesi 1 (`add_member`, `add_task`, `exit`), lalu sesi 2 (`split`, `allocation`) | Data tersimpan di `tasplit.json`, termuat di sesi 2, dan menampilkan `<tugas> -> <anggota>`            | Data tersimpan di `tasplit.json`, termuat di sesi 2, dan menampilkan `Bab 1 -> Atma`, `Bab 2 -> Nanda` | Pass   |
