@@ -7,7 +7,6 @@ class TaskAllocator:
     def __init__(self):
         self._storage = DataStorage()
         self._storage.load_data()
-        self._allocation: dict[str, str] = {}
 
     def add_member(self, member: str) -> None:
         member = member.strip()
@@ -65,20 +64,34 @@ class TaskAllocator:
         if not tasks:
             raise ValueError("Belum ada tugas")
 
+        # Menyimpan salinan pembagian sebelumnya
+        previous_allocation = self._storage.allocation.copy()
+
         # Menghitung jumlah tugas setiap anggota
-        counts = Counter(self._allocation.values())
+        counts = Counter(self._storage.allocation.values())
 
         # Membagi tugas yang belum memiliki pemilik
         for task in tasks:
-            if task not in self._allocation:
+            if task not in self._storage.allocation:
                 owner = min(members, key=counts.__getitem__)
-                self._allocation[task] = owner
+
+                self._storage.allocation[task] = owner
                 counts[owner] += 1
 
-        return self._allocation.copy()
+        # Menyimpan hasil pembagian ke JSON
+        try:
+            self._storage.save_data()
+        except (OSError, ValueError):
+            self._storage.allocation = previous_allocation
+            raise
+
+        return self._storage.allocation.copy()
 
     def get_members(self) -> list[str]:
         return self._storage.members.copy()
 
     def get_tasks(self) -> list[str]:
         return self._storage.tasks.copy()
+
+    def get_allocation(self) -> dict[str, str]:
+        return self._storage.allocation.copy()
